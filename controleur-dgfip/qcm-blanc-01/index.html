@@ -1,0 +1,1585 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QCM blanc n°1 – Contrôleur DGFiP | Clic et Étudie</title>
+
+<style>
+:root {
+  --blue: #174477;
+  --gold: #C69B32;
+  --light: #F5F7FA;
+  --dark: #172C45;
+  --green: #217A50;
+  --red: #B53D3D;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--light);
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+.app {
+  max-width: 900px;
+  margin: auto;
+  background: white;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 8px 35px #17447715;
+}
+
+header {
+  background: var(--blue);
+  color: white;
+  padding: 28px;
+}
+
+.brand {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.gold { color: #E7BE58; }
+
+h1 {
+  font-size: clamp(24px, 4vw, 34px);
+  line-height: 1.25;
+  margin: 18px 0 8px;
+}
+
+h2, h3 { color: var(--blue); }
+
+header p { margin: 5px 0; }
+
+.content { padding: 28px; }
+
+.hidden { display: none !important; }
+
+.intro {
+  background: #F8F4E9;
+  border-left: 4px solid var(--gold);
+  padding: 18px;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin: 25px 0;
+}
+
+.mode-card {
+  border: 1px solid #DCE3EC;
+  border-radius: 15px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.mode-card p { flex: 1; }
+
+.mode-card h3 { margin-top: 0; }
+
+button, .link-button {
+  border: 0;
+  border-radius: 9px;
+  padding: 13px 20px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background .2s;
+}
+
+button:focus-visible, a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.primary {
+  background: var(--blue);
+  color: white;
+}
+
+.primary:hover:not(:disabled) {
+  background: #0F3159;
+}
+
+.secondary {
+  background: #EAF0F7;
+  color: var(--blue);
+}
+
+.gold-button {
+  background: var(--gold);
+  color: #172C45;
+}
+
+.full { width: 100%; }
+
+.status {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.timer {
+  background: #EDF2F8;
+  color: var(--blue);
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer.warning {
+  background: #FCE8E8;
+  color: var(--red);
+}
+
+.progress {
+  height: 10px;
+  border-radius: 10px;
+  background: #E5EAF0;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--gold);
+  transition: width .3s;
+}
+
+.category {
+  display: inline-block;
+  background: #EDF2F8;
+  color: var(--blue);
+  padding: 5px 13px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.question {
+  font-size: 22px;
+  font-weight: bold;
+  line-height: 1.45;
+  margin: 20px 0;
+}
+
+.answers {
+  display: grid;
+  gap: 12px;
+}
+
+.answer {
+  width: 100%;
+  text-align: left;
+  background: white;
+  color: var(--dark);
+  border: 2px solid #E0E6ED;
+  padding: 16px;
+  font-weight: normal;
+  line-height: 1.5;
+}
+
+.answer:hover:not(:disabled) {
+  border-color: var(--blue);
+  background: #F4F7FB;
+}
+
+.answer.selected {
+  background: #EAF0F8;
+  border-color: var(--blue);
+}
+
+.answer.correct {
+  background: #E8F6EE;
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.answer.wrong {
+  background: #FCECEC;
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.answer:disabled { opacity: 1; }
+
+.letter {
+  font-weight: bold;
+  margin-right: 8px;
+}
+
+.feedback, .hint {
+  padding: 18px;
+  margin-top: 20px;
+  border-radius: 10px;
+}
+
+.feedback.good {
+  background: #E8F6EE;
+  border-left: 4px solid var(--green);
+}
+
+.feedback.bad {
+  background: #FCECEC;
+  border-left: 4px solid var(--red);
+}
+
+.hint {
+  background: #FFF6DB;
+  border-left: 4px solid var(--gold);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.actions .primary { flex: 1; }
+
+.navigator {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 20px;
+}
+
+.nav-number {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: #EDF2F8;
+  color: var(--blue);
+  border: 2px solid transparent;
+}
+
+.nav-number.done {
+  background: #DCE8F5;
+}
+
+.nav-number.current {
+  border-color: var(--gold);
+}
+
+.nav-number.good {
+  background: #D9F1E2;
+  color: var(--green);
+}
+
+.nav-number.bad {
+  background: #FCE4E4;
+  color: var(--red);
+}
+
+.score-box {
+  background: var(--blue);
+  color: white;
+  padding: 30px 20px;
+  text-align: center;
+  border-radius: 16px;
+}
+
+.score {
+  font-size: 54px;
+  font-weight: bold;
+  color: #E7BE58;
+  line-height: 1.3;
+}
+
+.level {
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.stat {
+  background: var(--light);
+  border-radius: 10px;
+  padding: 14px 8px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  font-size: 25px;
+}
+
+.skill { margin: 18px 0; }
+
+.skill-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.skill-track {
+  height: 12px;
+  background: #E5EAF0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.skill-fill {
+  height: 100%;
+  background: var(--blue);
+  border-radius: 10px;
+}
+
+.recommendation {
+  background: #F8F4E9;
+  padding: 22px;
+  border-radius: 12px;
+  margin: 25px 0;
+}
+
+.link-button {
+  display: inline-block;
+  background: var(--blue);
+  color: white;
+  text-decoration: none;
+}
+
+details {
+  border: 1px solid #DFE5EC;
+  padding: 15px;
+  border-radius: 9px;
+  margin: 10px 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.good-text { color: var(--green); }
+.bad-text { color: var(--red); }
+
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: #64748B;
+  padding: 20px;
+  border-top: 1px solid #E5EAF0;
+}
+
+@media(max-width: 600px) {
+  body { padding: 8px; }
+  header, .content { padding: 20px; }
+  .modes { grid-template-columns: 1fr; }
+  .question { font-size: 19px; }
+  .actions button { flex: 1 1 auto; }
+  .score { font-size: 44px; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="app">
+
+<header>
+  <div class="brand">
+    Clic et <span class="gold">Étudie</span>
+  </div>
+  <h1>⚔️ Le défi des 30 questions</h1>
+  <p>Concours contrôleur DGFiP</p>
+  <p>Sujet blanc n°1 – Quête n°3</p>
+</header>
+
+<!-- ACCUEIL -->
+
+<section id="home" class="content">
+
+  <h2>Prêt à relever le défi ?</h2>
+
+  <p>
+    Vous avez étudié le grimoire et découvert les
+    méthodes de résolution. Il est temps de tester
+    vos compétences !
+  </p>
+
+  <div class="intro">
+    <strong>Votre mission :</strong>
+    réussir 30 questions réparties en quatre domaines.
+    Chaque bonne réponse vous rapporte 1 XP.
+    Aucune baguette magique nécessaire !
+  </div>
+
+  <p>
+    🌍 Connaissances générales : 8 questions<br>
+    📚 Français : 8 questions<br>
+    🔢 Mathématiques : 8 questions<br>
+    🧩 Raisonnement logique : 6 questions
+  </p>
+
+  <h2>Choisissez votre mode de jeu</h2>
+
+  <div class="modes">
+
+    <div class="mode-card">
+      <h3>📖 Mode entraînement</h3>
+      <p>
+        Progressez à votre rythme grâce aux indices
+        et aux corrections immédiates.
+        Aucun chronomètre.
+      </p>
+      <button class="primary full"
+        onclick="startQuiz('training')">
+        Commencer l'entraînement
+      </button>
+    </div>
+
+    <div class="mode-card">
+      <h3>⚔️ Mode concours</h3>
+      <p>
+        40 minutes pour répondre aux 30 questions.
+        Pas d'indice et correction uniquement à la fin.
+      </p>
+      <button class="gold-button full"
+        onclick="startQuiz('exam')">
+        Relever le défi
+      </button>
+    </div>
+
+  </div>
+
+  <small>
+    Sujet inédit et indépendant. Les 40 minutes et
+    le système de XP constituent des modalités
+    pédagogiques propres à Clic et Étudie.
+  </small>
+
+</section>
+
+<!-- QUESTIONNAIRE -->
+
+<section id="quiz" class="content hidden">
+
+  <div class="status">
+    <span id="counter"></span>
+    <span id="xp"></span>
+    <span id="timer" class="timer hidden">40:00</span>
+  </div>
+
+  <div class="progress">
+    <div id="progress" class="progress-fill"></div>
+  </div>
+
+  <span id="category" class="category"></span>
+
+  <div id="question" class="question"></div>
+
+  <div id="answers" class="answers"></div>
+
+  <div id="hint" class="hint hidden"></div>
+
+  <div id="feedback"
+    class="feedback hidden"
+    aria-live="polite">
+  </div>
+
+  <div class="actions">
+
+    <button id="previousButton"
+      class="secondary"
+      onclick="previousQuestion()">
+      ← Précédente
+    </button>
+
+    <button id="hintButton"
+      class="secondary"
+      onclick="showHint()">
+      💡 Indice
+    </button>
+
+    <button id="skipButton"
+      class="secondary"
+      onclick="nextQuestion()">
+      Passer
+    </button>
+
+    <button id="validateButton"
+      class="primary"
+      onclick="validateAnswer()">
+      Valider ma réponse
+    </button>
+
+    <button id="nextButton"
+      class="primary hidden"
+      onclick="nextQuestion()">
+      Question suivante →
+    </button>
+
+  </div>
+
+  <div id="navigator" class="navigator"></div>
+
+  <div class="actions">
+    <button class="secondary full"
+      onclick="finishQuiz(false)">
+      Terminer et voir mon bilan
+    </button>
+  </div>
+
+</section>
+
+<!-- RESULTATS -->
+
+<section id="results" class="content hidden">
+
+  <div class="score-box">
+    <div>🏆 Quête terminée !</div>
+    <div id="finalScore" class="score"></div>
+    <div id="level" class="level"></div>
+    <p id="levelMessage"></p>
+  </div>
+
+  <div id="stats" class="stats"></div>
+
+  <h2>Votre bilan de compétences</h2>
+
+  <div id="skills"></div>
+
+  <div id="recommendation"
+    class="recommendation">
+  </div>
+
+  <h2>📖 Le grimoire des corrections</h2>
+
+  <p>
+    Retrouvez toutes les réponses expliquées.
+    Analysez vos erreurs avant votre prochaine quête.
+  </p>
+
+  <div id="corrections"></div>
+
+  <div class="actions">
+    <button class="primary full"
+      onclick="restartQuiz()">
+      ↻ Recommencer une quête
+    </button>
+  </div>
+
+</section>
+
+<footer>
+  © Clic et Étudie – Votre réussite aux concours
+  commence ici.<br>
+  Plateforme pédagogique indépendante,
+  non affiliée à la DGFiP.
+</footer>
+
+</main>
+
+<script>
+
+/* ==========================================
+   BANQUE DE 30 QUESTIONS
+   La bonne réponse est numérotée de 0 à 3.
+   0 = A, 1 = B, 2 = C, 3 = D.
+========================================== */
+
+const questions = [
+
+/* CONNAISSANCES GENERALES */
+
+{
+  category: "Connaissances générales",
+  question: "Quelle autorité française veille notamment à la protection des données personnelles ?",
+  options: [
+    "La Cour des comptes",
+    "La CNIL",
+    "Le Conseil constitutionnel",
+    "Le Conseil d'État"
+  ],
+  correct: 1,
+  hint: "Pensez aux autorités administratives indépendantes.",
+  explanation: "La Commission nationale de l'informatique et des libertés (CNIL) veille à la protection des données personnelles. La Cour des comptes contrôle notamment l'utilisation des fonds publics."
+},
+
+{
+  category: "Connaissances générales",
+  question: "En quelle année la Constitution de la Ve République a-t-elle été adoptée ?",
+  options: ["1946", "1962", "1958", "1969"],
+  correct: 2,
+  hint: "Situez le retour au pouvoir du général de Gaulle.",
+  explanation: "La Constitution de la Ve République date du 4 octobre 1958. En 1946 naît la IVe République. En 1962 intervient la réforme de l'élection présidentielle au suffrage universel direct."
+},
+
+{
+  category: "Connaissances générales",
+  question: "À quelle grande période historique appartient la Révolution française de 1789, selon le découpage historique français habituel ?",
+  options: [
+    "L'époque contemporaine",
+    "L'Antiquité",
+    "Le Moyen Âge",
+    "La Renaissance"
+  ],
+  correct: 0,
+  hint: "Reconstituez la frise des grandes périodes historiques.",
+  explanation: "La Révolution française de 1789 marque conventionnellement le début de l'époque contemporaine."
+},
+
+{
+  category: "Connaissances générales",
+  question: "Quel traité a institué l'Union européenne ?",
+  options: [
+    "Le traité de Rome",
+    "Le traité de Nice",
+    "Le traité de Lisbonne",
+    "Le traité de Maastricht"
+  ],
+  correct: 3,
+  hint: "Pensez à la construction européenne au début des années 1990.",
+  explanation: "Le traité de Maastricht, signé en 1992 et entré en vigueur en 1993, institue l'Union européenne. Le traité de Rome de 1957 avait notamment créé la Communauté économique européenne."
+},
+
+{
+  category: "Connaissances générales",
+  question: "Qui nomme le Premier ministre en France ?",
+  options: [
+    "Le président du Sénat",
+    "Le président de la République",
+    "Le président de l'Assemblée nationale",
+    "Le Conseil constitutionnel"
+  ],
+  correct: 1,
+  hint: "Distinguez le pouvoir exécutif du pouvoir législatif.",
+  explanation: "Selon l'article 8 de la Constitution, le président de la République nomme le Premier ministre."
+},
+
+{
+  category: "Connaissances générales",
+  question: "Quelle est la durée du mandat d'un sénateur français ?",
+  options: ["3 ans", "5 ans", "6 ans", "9 ans"],
+  correct: 2,
+  hint: "Ne confondez pas durée du mandat et fréquence du renouvellement.",
+  explanation: "Les sénateurs sont élus pour six ans. Le Sénat est renouvelé par moitié tous les trois ans."
+},
+
+{
+  category: "Connaissances générales",
+  question: "Quelle institution européenne dispose, en règle générale, de l'initiative législative ?",
+  options: [
+    "La Commission européenne",
+    "Le Conseil européen",
+    "La Cour de justice de l'Union européenne",
+    "La Banque centrale européenne"
+  ],
+  correct: 0,
+  hint: "Distinguez la proposition d'un texte de son adoption.",
+  explanation: "La Commission européenne propose en règle générale les textes législatifs. Le Parlement européen et le Conseil de l'Union européenne participent à leur adoption."
+},
+
+{
+  category: "Connaissances générales",
+  question: "Quel terme désigne une augmentation générale et durable du niveau des prix ?",
+  options: [
+    "La déflation",
+    "La désinflation",
+    "La récession",
+    "L'inflation"
+  ],
+  correct: 3,
+  hint: "Distinguez l'évolution des prix de celle de la production.",
+  explanation: "L'inflation est une hausse générale et durable des prix. La désinflation correspond au ralentissement de cette hausse. La déflation désigne une baisse générale et durable des prix."
+},
+
+/* FRANCAIS */
+
+{
+  category: "Français",
+  question: "Dans quelle phrase trouve-t-on un complément circonstanciel de lieu ?",
+  options: [
+    "Il travaille chaque matin.",
+    "Elle révise avec attention.",
+    "Nous étudions à la bibliothèque.",
+    "Ils préparent leur concours."
+  ],
+  correct: 2,
+  hint: "Posez une question au verbe pour identifier la circonstance.",
+  explanation: "À la bibliothèque répond à la question « où ? ». Chaque matin indique le temps, avec attention indique la manière et leur concours est un COD."
+},
+
+{
+  category: "Français",
+  question: "Quelle phrase est correctement orthographiée ?",
+  options: [
+    "Les candidates ont réussies leur épreuve.",
+    "Les candidates ont réussi leur épreuve.",
+    "Les candidates ont réussis leur épreuve.",
+    "Les candidates ont réussie leur épreuve."
+  ],
+  correct: 1,
+  hint: "Repérez l'auxiliaire et la position du COD.",
+  explanation: "Avec l'auxiliaire avoir, le participe passé ne s'accorde pas avec le sujet. Ici, le COD leur épreuve est placé après le verbe. Le participe réussi reste donc invariable."
+},
+
+{
+  category: "Français",
+  question: "Complétez : Les réponses que vous avez ... sont exactes.",
+  options: ["donné", "donnés", "donnée", "données"],
+  correct: 3,
+  hint: "Identifiez le COD et sa position dans la phrase.",
+  explanation: "Le COD les réponses, repris par le pronom relatif que, est placé avant le verbe. Le participe passé s'accorde au féminin pluriel : données."
+},
+
+{
+  category: "Français",
+  question: "Quelle écriture de 2 380 € respecte l'orthographe traditionnelle ?",
+  options: [
+    "Deux mille trois cent quatre-vingts euros",
+    "Deux milles trois cent quatre-vingts euros",
+    "Deux mille trois cents quatre-vingts euros",
+    "Deux mille trois cent quatre-vingt euros"
+  ],
+  correct: 0,
+  hint: "Examinez séparément les accords de mille, cent et vingt.",
+  explanation: "Mille est invariable. Cent ne prend pas de s lorsqu'il est suivi d'un autre nombre. Vingt prend un s lorsqu'il est multiplié et termine le nombre."
+},
+
+{
+  category: "Français",
+  question: "Quelle est la bonne orthographe ?",
+  options: [
+    "Administrassion",
+    "Adminnistration",
+    "Administration",
+    "Administation"
+  ],
+  correct: 2,
+  hint: "Pensez au verbe administrer.",
+  explanation: "Administration s'écrit avec un seul n, contient le groupe str et se termine par le suffixe -tion."
+},
+
+{
+  category: "Français",
+  question: "Que signifie le mot impartial ?",
+  options: [
+    "Qui agit avec rapidité",
+    "Qui ne favorise aucune des parties",
+    "Qui respecte toujours les délais",
+    "Qui travaille sans assistance"
+  ],
+  correct: 1,
+  hint: "Analysez le mot partial et son préfixe.",
+  explanation: "Une personne impartiale agit sans parti pris. L'impartialité est notamment une obligation déontologique des agents publics."
+},
+
+{
+  category: "Français",
+  question: "Quel est l'antonyme du mot pérenne ?",
+  options: [
+    "Durable",
+    "Permanent",
+    "Stable",
+    "Éphémère"
+  ],
+  correct: 3,
+  hint: "Pensez à la durée de vie d'une situation.",
+  explanation: "Pérenne signifie durable. Éphémère désigne ce qui ne dure que peu de temps. Il s'agit donc de son contraire."
+},
+
+{
+  category: "Français",
+  question: "Que désigne la probité ?",
+  options: [
+    "L'honnêteté et la droiture morale",
+    "La capacité à convaincre un auditoire",
+    "La rapidité dans la prise de décision",
+    "La capacité à travailler en équipe"
+  ],
+  correct: 0,
+  hint: "Ce terme appartient au vocabulaire de la déontologie.",
+  explanation: "La probité désigne l'honnêteté et la droiture morale. Elle implique notamment de ne pas utiliser ses fonctions pour obtenir un avantage indu."
+},
+
+/* MATHEMATIQUES */
+
+{
+  category: "Mathématiques",
+  question: "Une machine produit 15 pièces par seconde. Combien de pièces produit-elle en 2 minutes et 20 secondes, à cadence constante ?",
+  options: [
+    "1 800 pièces",
+    "2 100 pièces",
+    "3 300 pièces",
+    "300 pièces"
+  ],
+  correct: 1,
+  hint: "Convertissez toute la durée en secondes.",
+  explanation: "2 min 20 s = 2 × 60 + 20 = 140 secondes.\nNombre de pièces = 15 × 140 = 2 100.\n\nRéflexe concours : vérifiez toujours la cohérence des unités."
+},
+
+{
+  category: "Mathématiques",
+  question: "Un véhicule parcourt 90 km en 1 heure et 12 minutes. Quelle est sa vitesse moyenne ?",
+  options: [
+    "80 km/h",
+    "72 km/h",
+    "75 km/h",
+    "90 km/h"
+  ],
+  correct: 2,
+  hint: "Convertissez les minutes en fraction d'heure.",
+  explanation: "1 h 12 min = 1 + 12/60 = 1,2 h.\nVitesse = distance ÷ durée.\n90 ÷ 1,2 = 75 km/h.\n\nAttention : 1 h 12 min ne correspond pas à 1,12 h."
+},
+
+{
+  category: "Mathématiques",
+  question: "Un article coûte 80 €. Son prix augmente de 20 %, puis diminue de 20 %. Quel est son prix final ?",
+  options: [
+    "76,80 €",
+    "80 €",
+    "64 €",
+    "96 €"
+  ],
+  correct: 0,
+  hint: "Appliquez chaque variation au prix obtenu précédemment.",
+  explanation: "Après augmentation : 80 × 1,20 = 96 €.\nAprès réduction : 96 × 0,80 = 76,80 €.\n\nLes coefficients multiplicateurs successifs se multiplient. Une hausse de 20 % suivie d'une baisse de 20 % ne ramène pas au prix initial."
+},
+
+{
+  category: "Mathématiques",
+  question: "Un artisan facture 45 € de déplacement et 25 € par heure entière facturée. La facture totale est de 170 €. Combien d'heures ont été facturées ?",
+  options: [
+    "4 heures",
+    "6 heures",
+    "7 heures",
+    "5 heures"
+  ],
+  correct: 3,
+  hint: "Séparez la partie fixe de la partie variable.",
+  explanation: "Soit x le nombre d'heures facturées.\n45 + 25x = 170.\n25x = 125.\nx = 125 ÷ 25 = 5.\n\nL'artisan a facturé cinq heures."
+},
+
+{
+  category: "Mathématiques",
+  question: "Sur une carte à l'échelle 1/50 000, deux villages sont séparés de 6 cm. Quelle est leur distance réelle ?",
+  options: [
+    "300 m",
+    "3 km",
+    "30 km",
+    "0,3 km"
+  ],
+  correct: 1,
+  hint: "Calculez d'abord la distance réelle en centimètres.",
+  explanation: "À l'échelle 1/50 000, 1 cm représente 50 000 cm dans la réalité.\n6 × 50 000 = 300 000 cm.\n300 000 cm = 3 000 m = 3 km."
+},
+
+{
+  category: "Mathématiques",
+  question: "Parmi les nombres suivants, lequel est premier ?",
+  options: ["77", "91", "97", "87"],
+  correct: 2,
+  hint: "Testez les diviseurs premiers jusqu'à la racine carrée du nombre.",
+  explanation: "77 = 7 × 11.\n91 = 7 × 13.\n87 = 3 × 29.\n97 n'est divisible ni par 2, ni par 3, ni par 5, ni par 7. Comme sa racine carrée est inférieure à 10, ces vérifications suffisent pour établir que 97 est premier."
+},
+
+{
+  category: "Mathématiques",
+  question: "Soit f(x) = x² − 6x + 5. Sur quel intervalle la fonction est-elle strictement croissante ?",
+  options: [
+    "[3 ; +∞[",
+    "]−∞ ; 3]",
+    "[0 ; 3]",
+    "]−∞ ; +∞["
+  ],
+  correct: 0,
+  hint: "Calculez la dérivée et étudiez son signe.",
+  explanation: "f'(x) = 2x − 6.\nf'(x) = 0 pour x = 3.\nLa dérivée est négative pour x < 3 et positive pour x > 3.\nLa fonction est donc strictement croissante sur [3 ; +∞[."
+},
+
+{
+  category: "Mathématiques",
+  question: "Quelle est la médiane de la série suivante : 12 ; 7 ; 15 ; 9 ; 18 ; 11 ; 10 ; 14 ?",
+  options: ["11", "12", "13", "11,5"],
+  correct: 3,
+  hint: "Rangez les valeurs puis repérez les deux valeurs centrales.",
+  explanation: "Série ordonnée : 7 ; 9 ; 10 ; 11 ; 12 ; 14 ; 15 ; 18.\nIl y a huit valeurs. La médiane usuelle est la moyenne des deux valeurs centrales.\n(11 + 12) ÷ 2 = 11,5."
+},
+
+/* RAISONNEMENT LOGIQUE */
+
+{
+  category: "Raisonnement logique",
+  question: "La mère du père de votre mère est votre...",
+  options: [
+    "Grand-mère",
+    "Arrière-grand-mère",
+    "Tante",
+    "Arrière-arrière-grand-mère"
+  ],
+  correct: 1,
+  hint: "Dessinez un arbre généalogique en partant de vous.",
+  explanation: "Votre mère appartient à la première génération au-dessus de vous. Son père est votre grand-père. La mère de celui-ci est votre arrière-grand-mère."
+},
+
+{
+  category: "Raisonnement logique",
+  question: "Quel nombre complète la suite : 3 ; 7 ; 15 ; 31 ; 63 ; ... ?",
+  options: ["95", "125", "127", "126"],
+  correct: 2,
+  hint: "Cherchez une opération identique entre deux termes successifs.",
+  explanation: "La règle consiste à multiplier chaque terme par 2 puis à ajouter 1.\n3 × 2 + 1 = 7.\n7 × 2 + 1 = 15.\nLa même règle donne 63 × 2 + 1 = 127."
+},
+
+{
+  category: "Raisonnement logique",
+  question: "Alice termine avant Bruno. David termine après Bruno. Chloé termine après David. Qui termine nécessairement en dernier ?",
+  options: [
+    "Chloé",
+    "David",
+    "Bruno",
+    "Alice"
+  ],
+  correct: 0,
+  hint: "Représentez les relations par des flèches.",
+  explanation: "Alice termine avant Bruno, qui termine avant David, qui termine avant Chloé. L'ordre est donc Alice, Bruno, David, Chloé."
+},
+
+{
+  category: "Raisonnement logique",
+  question: "Quatre livres sont rangés de gauche à droite. Le bleu est à gauche du rouge. Le vert est immédiatement à droite du rouge. Le jaune est à l'extrémité gauche. Quel est leur ordre ?",
+  options: [
+    "Jaune, rouge, bleu, vert",
+    "Bleu, jaune, rouge, vert",
+    "Jaune, vert, bleu, rouge",
+    "Jaune, bleu, rouge, vert"
+  ],
+  correct: 3,
+  hint: "Placez d'abord le livre dont la position est imposée.",
+  explanation: "Le jaune occupe la première place. Le rouge et le vert forment un bloc dans cet ordre. Le bleu doit être placé avant le rouge. L'unique ordre possible est jaune, bleu, rouge, vert."
+},
+
+{
+  category: "Raisonnement logique",
+  question: "Emma, Hugo et Lina exercent chacun un métier différent : comptable, infirmier ou enseignant. Emma n'est pas comptable. Hugo n'est ni infirmier ni enseignant. Lina n'est pas enseignante. Quel métier exerce Emma ?",
+  options: [
+    "Comptable",
+    "Enseignante",
+    "Infirmière",
+    "Impossible à déterminer"
+  ],
+  correct: 1,
+  hint: "Commencez par la personne pour laquelle vous disposez de deux exclusions.",
+  explanation: "Hugo ne peut être ni infirmier ni enseignant : il est donc comptable. Lina n'est pas enseignante et le métier de comptable est déjà attribué : elle est infirmière. Emma est donc enseignante."
+},
+
+{
+  category: "Raisonnement logique",
+  question: "On code les lettres par leur rang dans l'alphabet : A = 1, B = 2, etc. Le code d'un mot est la somme des rangs de ses lettres. Quel est le code du mot TAXE ?",
+  options: ["48", "49", "50", "51"],
+  correct: 2,
+  hint: "Déterminez séparément le rang de chaque lettre.",
+  explanation: "T = 20, A = 1, X = 24 et E = 5.\n20 + 1 + 24 + 5 = 50."
+}
+
+];
+
+
+/* ==========================================
+   MOTEUR DU QUESTIONNAIRE
+========================================== */
+
+const categories = [
+  "Connaissances générales",
+  "Français",
+  "Mathématiques",
+  "Raisonnement logique"
+];
+
+const advice = {
+  "Connaissances générales":
+    "Révisez les institutions françaises et européennes, les grandes dates historiques et les notions économiques.",
+
+  "Français":
+    "Travaillez les accords du participe passé, l'orthographe, les fonctions grammaticales et le vocabulaire.",
+
+  "Mathématiques":
+    "Reprenez les conversions, les pourcentages, la proportionnalité, les statistiques et les méthodes de calcul.",
+
+  "Raisonnement logique":
+    "Entraînez-vous aux suites, aux tableaux à double entrée, aux classements et aux raisonnements par élimination."
+};
+
+const $ = id => document.getElementById(id);
+
+let mode = "training";
+let current = 0;
+let selected = null;
+let responses = [];
+let locked = [];
+let timerId = null;
+let deadline = 0;
+let finished = false;
+
+function show(id) {
+  $(id).classList.remove("hidden");
+}
+
+function hide(id) {
+  $(id).classList.add("hidden");
+}
+
+function startQuiz(chosenMode) {
+
+  clearInterval(timerId);
+
+  mode = chosenMode;
+  current = 0;
+  selected = null;
+  finished = false;
+
+  responses = Array(questions.length).fill(null);
+  locked = Array(questions.length).fill(false);
+
+  hide("home");
+  hide("results");
+  show("quiz");
+
+  if (mode === "exam") {
+    deadline = Date.now() + 40 * 60 * 1000;
+    show("timer");
+    updateTimer();
+    timerId = setInterval(updateTimer, 250);
+  } else {
+    hide("timer");
+  }
+
+  renderQuestion();
+  window.scrollTo(0, 0);
+}
+
+function updateTimer() {
+
+  const remaining = Math.max(
+    0,
+    Math.ceil((deadline - Date.now()) / 1000)
+  );
+
+  const minutes = Math.floor(remaining / 60);
+  const seconds = remaining % 60;
+
+  $("timer").textContent =
+    String(minutes).padStart(2, "0") + ":" +
+    String(seconds).padStart(2, "0");
+
+  $("timer").classList.toggle(
+    "warning", remaining <= 300
+  );
+
+  if (remaining === 0) {
+    finishQuiz(true);
+  }
+}
+
+function getScore() {
+  return questions.reduce((total, q, i) => {
+    return total + (responses[i] === q.correct ? 1 : 0);
+  }, 0);
+}
+
+function renderQuestion() {
+
+  if (finished) return;
+
+  const q = questions[current];
+
+  selected = responses[current];
+
+  $("counter").textContent =
+    `Question ${current + 1} / ${questions.length}`;
+
+  $("category").textContent = q.category;
+  $("question").textContent = q.question;
+
+  $("progress").style.width =
+    `${responses.filter(r => r !== null).length /
+       questions.length * 100}%`;
+
+  $("xp").textContent =
+    mode === "training"
+      ? `⭐ ${getScore()} XP`
+      : `${responses.filter(r => r !== null).length} réponses`;
+
+  $("answers").innerHTML = "";
+
+  hide("hint");
+  hide("feedback");
+  hide("nextButton");
+  show("validateButton");
+  show("skipButton");
+
+  $("previousButton").disabled = current === 0;
+  $("validateButton").disabled = selected === null;
+
+  $("nextButton").textContent =
+    current === questions.length - 1
+      ? "Voir mon bilan"
+      : "Question suivante →";
+
+  if (mode === "training" && !locked[current]) {
+    show("hintButton");
+  } else {
+    hide("hintButton");
+  }
+
+  q.options.forEach((option, index) => {
+
+    const button = document.createElement("button");
+
+    button.className = "answer";
+    button.textContent =
+      String.fromCharCode(65 + index) + ". " + option;
+
+    if (selected === index) {
+      button.classList.add("selected");
+    }
+
+    button.setAttribute(
+      "aria-pressed", selected === index
+    );
+
+    button.onclick = () => selectAnswer(index);
+
+    $("answers").appendChild(button);
+  });
+
+  if (mode === "training" && locked[current]) {
+    displayFeedback();
+  }
+
+  renderNavigator();
+}
+
+function selectAnswer(index) {
+
+  if (finished || locked[current]) return;
+
+  selected = index;
+
+  document.querySelectorAll(".answer")
+    .forEach((button, i) => {
+
+      button.classList.toggle("selected", i === index);
+
+      button.setAttribute(
+        "aria-pressed", i === index
+      );
+    });
+
+  $("validateButton").disabled = false;
+}
+
+function validateAnswer() {
+
+  if (selected === null || finished) return;
+
+  responses[current] = selected;
+
+  if (mode === "training") {
+
+    locked[current] = true;
+
+    displayFeedback();
+
+    $("xp").textContent = `⭐ ${getScore()} XP`;
+
+    $("progress").style.width =
+      `${responses.filter(r => r !== null).length /
+         questions.length * 100}%`;
+
+    renderNavigator();
+
+  } else {
+    nextQuestion();
+  }
+}
+
+function displayFeedback() {
+
+  const q = questions[current];
+  const isCorrect = responses[current] === q.correct;
+
+  document.querySelectorAll(".answer")
+    .forEach((button, i) => {
+
+      button.disabled = true;
+
+      if (i === q.correct) {
+        button.classList.add("correct");
+      }
+
+      if (i === responses[current] && !isCorrect) {
+        button.classList.add("wrong");
+      }
+    });
+
+  const feedback = $("feedback");
+
+  feedback.className =
+    "feedback " + (isCorrect ? "good" : "bad");
+
+  feedback.innerHTML = "";
+
+  const title = document.createElement("strong");
+
+  title.textContent = isCorrect
+    ? "✨ Compétence débloquée ! +1 XP"
+    : "📖 Un sortilège à retravailler !";
+
+  const explanation = document.createElement("div");
+
+  explanation.style.whiteSpace = "pre-line";
+
+  explanation.textContent =
+    "\nBonne réponse : " +
+    q.options[q.correct] +
+    "\n\n" + q.explanation;
+
+  feedback.append(title, explanation);
+
+  hide("validateButton");
+  hide("hintButton");
+  hide("skipButton");
+  show("nextButton");
+}
+
+function showHint() {
+
+  if (mode !== "training" || locked[current]) return;
+
+  $("hint").textContent =
+    "💡 Indice : " + questions[current].hint;
+
+  show("hint");
+}
+
+function nextQuestion() {
+
+  if (current < questions.length - 1) {
+    current++;
+    renderQuestion();
+  } else {
+    finishQuiz(false);
+  }
+}
+
+function previousQuestion() {
+
+  if (current > 0) {
+    current--;
+    renderQuestion();
+  }
+}
+
+function renderNavigator() {
+
+  $("navigator").innerHTML = "";
+
+  questions.forEach((q, i) => {
+
+    const button = document.createElement("button");
+
+    button.className = "nav-number";
+    button.textContent = i + 1;
+    button.setAttribute("aria-label", `Question ${i + 1}`);
+
+    if (responses[i] !== null) {
+
+      button.classList.add("done");
+
+      if (mode === "training") {
+        button.classList.add(
+          responses[i] === q.correct ? "good" : "bad"
+        );
+      }
+    }
+
+    if (i === current) {
+      button.classList.add("current");
+    }
+
+    button.onclick = () => {
+      current = i;
+      renderQuestion();
+    };
+
+    $("navigator").appendChild(button);
+  });
+}
+
+
+/* ==========================================
+   BILAN PEDAGOGIQUE
+========================================== */
+
+function finishQuiz(automatic) {
+
+  if (finished) return;
+
+  const unanswered =
+    responses.filter(r => r === null).length;
+
+  if (!automatic && unanswered > 0) {
+
+    const confirmation = confirm(
+      `Il reste ${unanswered} question(s) sans réponse. ` +
+      "Souhaitez-vous vraiment terminer ?"
+    );
+
+    if (!confirmation) return;
+  }
+
+  finished = true;
+  clearInterval(timerId);
+
+  const score = getScore();
+  const wrong = questions.length - score - unanswered;
+
+  hide("quiz");
+  show("results");
+
+  $("finalScore").textContent =
+    `${score} / ${questions.length} XP`;
+
+  let level;
+  let message;
+
+  if (score <= 10) {
+    level = "🧙 Apprenti";
+    message = "Votre aventure commence. Consolidez les fondamentaux.";
+  } else if (score <= 20) {
+    level = "🗺️ Aventurier";
+    message = "Vous progressez ! Quelques sortilèges restent à maîtriser.";
+  } else if (score <= 25) {
+    level = "⚔️ Confirmé";
+    message = "De bonnes compétences. Continuez à travailler vos points faibles.";
+  } else {
+    level = "🏆 Maître";
+    message = "Excellent entraînement ! Travaillez maintenant votre régularité.";
+  }
+
+  $("level").textContent = level;
+
+  $("levelMessage").textContent =
+    (automatic ? "Temps écoulé ! " : "") + message;
+
+  $("stats").innerHTML = `
+    <div class="stat">
+      <strong class="good-text">${score}</strong>
+      Bonnes réponses
+    </div>
+    <div class="stat">
+      <strong class="bad-text">${wrong}</strong>
+      Erreurs
+    </div>
+    <div class="stat">
+      <strong>${unanswered}</strong>
+      Sans réponse
+    </div>
+  `;
+
+  const results = categories.map(category => {
+
+    const indices = questions
+      .map((q, i) => q.category === category ? i : -1)
+      .filter(i => i !== -1);
+
+    const correct = indices.filter(
+      i => responses[i] === questions[i].correct
+    ).length;
+
+    return {
+      category,
+      correct,
+      total: indices.length,
+      percent: correct / indices.length * 100
+    };
+  });
+
+  $("skills").innerHTML = results.map(result => `
+    <div class="skill">
+      <div class="skill-label">
+        <span>${result.category}</span>
+        <span>${result.correct}/${result.total}</span>
+      </div>
+      <div class="skill-track">
+        <div class="skill-fill"
+          style="width:${result.percent}%">
+        </div>
+      </div>
+    </div>
+  `).join("");
+
+  const minimum = Math.min(
+    ...results.map(r => r.percent)
+  );
+
+  const weakest = results.filter(
+    r => r.percent === minimum
+  );
+
+  let recommendation;
+
+  if (score === questions.length) {
+
+    recommendation = `
+      <h3>🌟 Toutes les compétences validées !</h3>
+      <p>
+        Vous avez réussi toutes les questions de cette
+        quête. Essayez maintenant de nouveaux exercices
+        pour vérifier la solidité de vos acquis.
+      </p>
+    `;
+
+  } else {
+
+    recommendation = `
+      <h3>🎯 Votre prochaine quête</h3>
+      <p>Vos domaines prioritaires de révision :</p>
+      ${weakest.map(r => `
+        <p>
+          <strong>${r.category}</strong><br>
+          ${advice[r.category]}
+        </p>
+      `).join("")}
+    `;
+  }
+
+  $("recommendation").innerHTML =
+    recommendation + `
+      <p>
+        Comprendre une correction, c'est bien.
+        Réussir seul un exercice inédit, c'est mieux !
+      </p>
+      <p>
+        Retrouvez progressivement nos annales,
+        fiches de révision et packs d'entraînement
+        sur Clic et Étudie.
+      </p>
+      <a class="link-button"
+        href="https://www.clicetetudie.com"
+        target="_blank"
+        rel="noopener noreferrer">
+        Poursuivre ma préparation →
+      </a>
+      <p>
+        <small>
+          Ce score est un indicateur pédagogique.
+          Il ne correspond pas au barème officiel
+          du concours.
+        </small>
+      </p>
+    `;
+
+  renderCorrections();
+
+  window.scrollTo(0, 0);
+}
+
+function renderCorrections() {
+
+  $("corrections").innerHTML = "";
+
+  questions.forEach((q, i) => {
+
+    const details = document.createElement("details");
+    const summary = document.createElement("summary");
+
+    const correct = responses[i] === q.correct;
+
+    const symbol = responses[i] === null
+      ? "⚪"
+      : correct ? "✓" : "✗";
+
+    summary.textContent =
+      `${symbol} Question ${i + 1} – ${q.category}`;
+
+    if (responses[i] !== null) {
+      summary.className =
+        correct ? "good-text" : "bad-text";
+    }
+
+    const question = document.createElement("p");
+    question.textContent = q.question;
+    question.style.fontWeight = "bold";
+
+    const userAnswer = document.createElement("p");
+
+    userAnswer.textContent = "Votre réponse : " +
+      (responses[i] === null
+        ? "Sans réponse"
+        : q.options[responses[i]]);
+
+    const correctAnswer = document.createElement("p");
+
+    correctAnswer.textContent =
+      "Bonne réponse : " + q.options[q.correct];
+
+    correctAnswer.className = "good-text";
+    correctAnswer.style.fontWeight = "bold";
+
+    const explanation = document.createElement("p");
+
+    explanation.textContent = q.explanation;
+    explanation.style.whiteSpace = "pre-line";
+
+    details.append(
+      summary,
+      question,
+      userAnswer,
+      correctAnswer,
+      explanation
+    );
+
+    $("corrections").appendChild(details);
+  });
+}
+
+function restartQuiz() {
+
+  clearInterval(timerId);
+
+  hide("results");
+  hide("quiz");
+  show("home");
+
+  window.scrollTo(0, 0);
+}
+
+</script>
+</body>
+</html>
